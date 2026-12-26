@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: moodai-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: STT_PROVIDER
+        value: gemini
+      - key: GEMINI_STT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: TTS_PROVIDER
+        value: edge
+      - key: EDGE_TTS_VOICE
+        value: en-US-AriaNeural
+      - key: SER_ENABLED
+        value: "true"
+      - key: VAD_PROVIDER
+        value: energy
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
